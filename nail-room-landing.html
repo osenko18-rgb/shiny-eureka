@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Лотос — студия маникюра в Шахтах · запись онлайн</title>
+<meta name="description" content="Студия маникюра «Лотос» в Шахтах: аппаратный и комбинированный маникюр, гель-лак, авторский дизайн, smart-педикюр. Стерильно, бережно, по записи.">
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="%238E6FC1"/><text x="32" y="42" font-size="30" text-anchor="middle" fill="white" font-family="Georgia">Л</text></svg>'>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F9F6FC;
+  --surface:#FFFFFF;
+  --ink:#2E2739;
+  --muted:#746C82;
+  --rose:#8E6FC1;
+  --rose-deep:#6E5599;
+  --rose-soft:#EFE7F8;
+  --peach:#E7DCF5;
+  --line:#E9E1F2;
+  --gold:#D9A441;
+  --shadow:0 18px 44px rgba(110,85,153,.14);
+  --serif:"Cormorant Garamond","Playfair Display",Georgia,"Times New Roman",serif;
+  --sans:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;font-family:var(--sans);color:var(--ink);background:var(--bg);
+  line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased;overflow-x:clip;
+}
+h1,h2,h3{font-family:var(--serif);line-height:1.1;margin:0;font-weight:700}
+p{margin:0}
+a{color:var(--rose-deep)}
+img,svg{max-width:100%;display:block}
+.container{max-width:1120px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+section{padding:clamp(56px,8.5vw,96px) 0;scroll-margin-top:86px}
+.kicker{
+  display:inline-flex;align-items:center;gap:8px;
+  text-transform:uppercase;letter-spacing:.18em;font-size:12px;font-weight:800;color:var(--rose-deep);
+}
+.kicker::before{content:"";width:22px;height:2px;background:var(--rose);border-radius:2px}
+.sec-head{max-width:660px;margin-bottom:clamp(26px,4vw,42px)}
+.sec-head h2{font-size:clamp(1.9rem,3.8vw,2.7rem);margin:14px 0 12px}
+.sec-head .sub{color:var(--muted);font-size:15.5px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  padding:14px 26px;border-radius:999px;border:0;cursor:pointer;
+  font:700 15px var(--sans);text-decoration:none;white-space:nowrap;
+  color:#fff;background:linear-gradient(135deg,#A78BD3,#7E5FB0);
+  box-shadow:0 12px 26px rgba(126,95,176,.30);transition:.25s;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 30px rgba(126,95,176,.36)}
+.btn-ghost{
+  background:transparent;color:var(--ink);border:1.5px solid #D8CCEB;
+  box-shadow:none;
+}
+.btn-ghost:hover{border-color:var(--rose);color:var(--rose-deep);box-shadow:none}
+.btn-sm{padding:10px 18px;font-size:14px}
+:focus-visible{outline:2px solid var(--rose);outline-offset:2px;border-radius:6px}
+
+/* ---------- draft banner ---------- */
+.draft-banner{
+  background:linear-gradient(90deg,var(--rose-soft),var(--peach));
+  color:#5C4B72;font-size:13px;font-weight:600;
+  padding:8px 44px 8px 16px;text-align:center;position:relative;
+}
+.draft-banner-x{
+  position:absolute;right:10px;top:50%;transform:translateY(-50%);
+  border:0;background:none;cursor:pointer;font-size:17px;line-height:1;color:#5C4B72;opacity:.65;
+}
+.draft-banner-x:hover{opacity:1}
+
+/* ---------- header ---------- */
+.header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(249,246,252,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.header-in{display:flex;align-items:center;gap:18px;height:70px}
+.logo{
+  display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);
+  font-family:var(--serif);font-size:1.4rem;font-weight:700;letter-spacing:.02em;
+}
+.logo-mark{width:34px;height:34px;flex:none}
+.logo span{color:var(--rose-deep)}
+.nav{margin-left:auto;display:flex;align-items:center;gap:clamp(14px,2vw,26px)}
+.nav a{text-decoration:none;color:var(--muted);font-weight:600;font-size:14.5px;transition:.2s}
+.nav a:hover{color:var(--rose-deep)}
+.nav .only-mobile{display:none}
+.burger{
+  display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;
+  background:var(--surface);cursor:pointer;place-items:center;color:var(--ink);flex:none;
+}
+.burger svg{width:20px;height:20px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;padding:clamp(46px,7vw,86px) 0 clamp(56px,8vw,96px)}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;pointer-events:none}
+.blob-1{width:420px;height:420px;background:#EBDDF9;top:-120px;right:-90px}
+.blob-2{width:360px;height:360px;background:#E7DCF5;bottom:-140px;left:-110px}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(26px,4.5vw,58px);align-items:center}
+.hero h1{font-size:clamp(2.35rem,5.6vw,4.1rem);margin:16px 0 18px}
+.hero h1 em{font-style:italic;color:var(--rose-deep)}
+.hero .lead{color:var(--muted);font-size:clamp(1rem,1.4vw,1.13rem);max-width:520px}
+.cta-row{display:flex;flex-wrap:wrap;gap:13px;margin-top:28px}
+.stats{display:flex;flex-wrap:wrap;gap:clamp(22px,4.5vw,46px);margin-top:38px}
+.stat b{display:block;font-family:var(--serif);font-size:clamp(1.45rem,2.4vw,1.85rem);color:var(--rose-deep);font-weight:700}
+.stat span{font-size:13px;color:var(--muted);font-weight:600}
+.hero-visual{position:relative}
+.palette-card{
+  position:relative;background:linear-gradient(155deg,#FDFCFF,#F1EAF9);
+  border:1px solid var(--line);border-radius:30px;padding:clamp(18px,3vw,34px);
+  box-shadow:var(--shadow);
+}
+.palette-card svg{width:100%;height:auto}
+.chip{
+  position:absolute;display:inline-flex;align-items:center;gap:7px;
+  background:rgba(255,255,255,.92);backdrop-filter:blur(6px);
+  border:1px solid var(--line);border-radius:999px;padding:8px 14px;
+  font-size:12.5px;font-weight:800;box-shadow:0 10px 22px rgba(110,85,153,.16);
+}
+.chip .dot{width:9px;height:9px;border-radius:50%;background:var(--rose)}
+.chip-rating{top:16px;right:16px;color:var(--rose-deep)}
+.chip-safe{bottom:16px;left:16px;color:#3e7a5f}
+.chip-safe .dot{background:#3e7a5f}
+.star{color:var(--gold)}
+
+/* ---------- generic cards ---------- */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:18px}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:22px;
+  padding:clamp(20px,2.6vw,28px);transition:.3s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.card h3{font-size:1.32rem;margin:14px 0 8px}
+.card p{color:var(--muted);font-size:14.5px}
+.ico{
+  width:48px;height:48px;border-radius:15px;background:var(--rose-soft);color:var(--rose-deep);
+  display:grid;place-items:center;flex:none;
+}
+.ico svg{width:23px;height:23px}
+
+/* ---------- prices ---------- */
+.price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:18px}
+.price-card h3{display:flex;align-items:center;gap:11px;font-size:1.3rem;margin:0 0 6px}
+.price-card .ico{width:42px;height:42px;border-radius:13px}
+.price-row{display:flex;align-items:baseline;gap:10px;padding:11px 0}
+.price-row + .price-row{border-top:1px dashed #E9E0F4}
+.p-name{font-size:14.5px;font-weight:500}
+.dots{flex:1;min-width:20px;border-bottom:2px dotted #D5C6EC;transform:translateY(-4px)}
+.p-val{font-weight:800;color:var(--rose-deep);white-space:nowrap;font-size:14.5px}
+.price-note{margin-top:22px;color:var(--muted);font-size:13.5px;display:flex;gap:8px;align-items:flex-start}
+.price-note svg{width:16px;height:16px;flex:none;margin-top:3px;color:var(--gold)}
+
+/* ---------- masters ---------- */
+.master-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.m-head{display:flex;align-items:center;gap:15px}
+.avatar{
+  width:66px;height:66px;border-radius:50%;flex:none;display:grid;place-items:center;
+  font-family:var(--serif);font-size:1.6rem;font-weight:700;color:#fff;
+  background:linear-gradient(135deg,#A78BD3,#6E5599);
+}
+.m-head h3{margin:0;font-size:1.3rem}
+.m-role{font-size:12.5px;color:var(--muted);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}
+.tag{
+  background:var(--rose-soft);color:var(--rose-deep);border-radius:999px;
+  padding:5px 12px;font-size:12px;font-weight:700;
+}
+
+/* ---------- gallery ---------- */
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.tile{
+  height:clamp(200px,26vw,250px);border-radius:20px;border:1px solid var(--line);
+  position:relative;overflow:hidden;transition:.3s;
+}
+.tile:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile .cap{
+  position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.9);
+  backdrop-filter:blur(4px);padding:7px 13px;border-radius:999px;font-size:13px;font-weight:700;color:var(--ink);
+}
+.tile svg.spark{position:absolute;top:14px;right:14px;width:26px;height:26px;opacity:.5}
+.g1{background:linear-gradient(160deg,#FFF6EE 20%,#F0D5C2 90%)}
+.g2{background:radial-gradient(circle at 70% 25%,#FBEDE4 0 28%,transparent 30%),linear-gradient(150deg,#EFE8F8,#D9C8EF)}
+.g3{background:conic-gradient(from 210deg at 60% 40%,#F4E6EC,#E9D8F0,#DFE9F2,#F4E6EC)}
+.g4{background:linear-gradient(150deg,#7C2F42,#571F30 70%)}
+.g4 .cap{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.25)}
+.g5{background:linear-gradient(160deg,#E9F0DC,#C7D9AF)}
+.g6{background:linear-gradient(150deg,#DCEAF2,#B9D3E4)}
+
+/* ---------- reviews ---------- */
+.rev-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:18px}
+.rev{display:flex;flex-direction:column;gap:12px}
+.stars{color:var(--gold);letter-spacing:3px;font-size:15px}
+.rev p{color:#5A5266;font-size:14.5px;flex:1}
+.who b{display:block;font-size:14.5px}
+.who span{font-size:12.5px;color:var(--muted)}
+
+/* ---------- booking ---------- */
+.book-wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(22px,4vw,44px);align-items:start}
+.book-card{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,3vw,32px);box-shadow:var(--shadow)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field label{display:block;font-size:12.5px;font-weight:800;margin:0 0 6px;letter-spacing:.03em;color:#5A5266}
+.field input,.field select,.field textarea{
+  width:100%;padding:13px 15px;border:1px solid #DCD2EC;border-radius:14px;
+  font:500 15px var(--sans);color:var(--ink);background:#FDFCFF;transition:.2s;
+}
+.field textarea{resize:vertical;min-height:86px}
+.field input:focus,.field select:focus,.field textarea:focus{
+  outline:none;border-color:var(--rose);box-shadow:0 0 0 3px rgba(142,111,193,.15);
+}
+.span2{grid-column:1/-1}
+.form-consent{font-size:12px;color:var(--muted);margin-top:12px}
+.form-error{font-size:13px;color:#B04A5E;font-weight:600;margin-top:12px;line-height:1.5}
+.form-success{text-align:center;padding:clamp(20px,4vw,40px) 10px}
+.form-success[hidden]{display:none}
+.ok-ico{
+  width:64px;height:64px;border-radius:50%;margin:0 auto 16px;display:grid;place-items:center;
+  background:#E7F3EC;color:#3e7a5f;
+}
+.ok-ico svg{width:30px;height:30px}
+.form-success h3{font-size:1.6rem;margin-bottom:10px}
+.form-success p{color:var(--muted);font-size:14.5px;max-width:400px;margin:0 auto}
+.side-card{background:linear-gradient(160deg,#FDFCFF,#F1EAF9);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,3vw,30px)}
+.side-card h3{font-size:1.45rem;margin-bottom:6px}
+.side-phone{display:block;font-family:var(--serif);font-size:clamp(1.5rem,2.6vw,1.9rem);font-weight:700;color:var(--rose-deep);text-decoration:none;margin:10px 0 18px}
+.side-phone:hover{color:var(--rose)}
+.msg-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.msg-btn{
+  display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;
+  font:700 13.5px var(--sans);text-decoration:none;border:1.5px solid #D8CCEB;color:var(--ink);transition:.2s;
+}
+.msg-btn svg{width:17px;height:17px}
+.msg-btn:hover{border-color:var(--rose);color:var(--rose-deep)}
+.side-rows .row{display:flex;justify-content:space-between;gap:10px;padding:10px 2px;font-size:14px}
+.side-rows .row + .row{border-top:1px dashed #E4DAF0}
+.side-rows .row span:first-child{color:var(--muted)}
+.side-rows .row span:last-child{font-weight:700}
+.side-note{margin-top:14px;font-size:12px;color:var(--muted)}
+
+/* ---------- contacts ---------- */
+.cont-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.cont-card .ico{margin-bottom:4px}
+.cont-card a{text-decoration:none;font-weight:700}
+.cont-card .big{font-family:var(--serif);font-size:1.35rem;font-weight:700;margin-top:12px}
+.cont-card p{margin-top:4px}
+.hours-row{display:flex;justify-content:space-between;padding:8px 0;font-size:14.5px;border-top:1px dashed #E9E0F4}
+.hours-row:first-of-type{border-top:0}
+.hours-row span:first-child{color:var(--muted)}
+.hours-row span:last-child{font-weight:700}
+
+/* ---------- footer ---------- */
+.footer{background:#2B2338;color:#EAE4F4;padding:clamp(44px,6vw,64px) 0 26px;margin-top:20px}
+.footer a{color:#EAE4F4}
+.f-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:clamp(24px,4vw,56px)}
+.f-logo{font-family:var(--serif);font-size:1.5rem;font-weight:700;color:#fff}
+.f-logo span{color:#C7A9E8}
+.f-about{color:#B0A6C2;font-size:13.5px;max-width:300px;margin-top:12px}
+.f-title{font-size:12px;text-transform:uppercase;letter-spacing:.16em;color:#9B8FB4;font-weight:800;margin-bottom:14px}
+.f-col a{display:block;text-decoration:none;font-size:14px;padding:5px 0;color:#C6BADB}
+.f-col a:hover{color:#fff}
+.f-bottom{
+  border-top:1px solid #453A58;margin-top:clamp(28px,4vw,44px);padding-top:20px;
+  display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;
+  font-size:12.5px;color:#9B8FB4;
+}
+
+/* ---------- reveal ---------- */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+}
+
+/* ---------- responsive ---------- */
+@media (max-width:920px){
+  .nav{
+    position:absolute;top:70px;left:0;right:0;margin-left:0;
+    background:var(--bg);
+    flex-direction:column;align-items:stretch;gap:0;
+    padding:10px clamp(16px,4vw,32px) 20px;border-bottom:1px solid var(--line);
+    transform:translateY(-10px);opacity:0;visibility:hidden;transition:.25s ease;
+    box-shadow:0 20px 34px rgba(110,85,153,.12);
+  }
+  .nav.open{transform:none;opacity:1;visibility:visible}
+  .nav a{padding:13px 2px;font-size:16px;border-bottom:1px dashed #E4DAF0;color:var(--ink)}
+  .nav .only-mobile{display:inline-flex}
+  .nav .only-mobile{border-bottom:0;margin-top:14px;justify-content:center;color:#fff}
+  .burger{display:grid}
+  .header-cta{display:none}
+  .hero-grid{grid-template-columns:1fr}
+  .book-wrap{grid-template-columns:1fr}
+  .f-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:620px){
+  .form-grid{grid-template-columns:1fr}
+  .f-grid{grid-template-columns:1fr;gap:28px}
+  .stats{gap:22px}
+  .hero{padding-bottom:56px}
+}
+</style>
+</head>
+<body>
+
+<header class="header" id="top">
+  <div class="container header-in">
+    <a class="logo" href="#top" aria-label="Лотос — на главную">
+      <svg class="logo-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <circle cx="20" cy="20" r="19" fill="#8E6FC1"/>
+        <path d="M20 8.5c3.1 3.7 4.5 7.3 4.5 10.7 0 3.9-2.1 7.2-4.5 9.3-2.4-2.1-4.5-5.4-4.5-9.3 0-3.4 1.4-7 4.5-10.7z" fill="#fff"/>
+        <path d="M10.8 14.5c3.6 1.1 6.5 3.4 8.3 6.5 1.2 2.1 1.7 4.6 1.6 6.9-3.7-.5-7.1-2.4-9.1-5.3-1.5-2.1-1.7-4.9-.8-8.1z" fill="#fff" opacity=".85"/>
+        <path d="M29.2 14.5c-3.6 1.1-6.5 3.4-8.3 6.5-1.2 2.1-1.7 4.6-1.6 6.9 3.7-.5 7.1-2.4 9.1-5.3 1.5-2.1 1.7-4.9.8-8.1z" fill="#fff" opacity=".85"/>
+      </svg>
+      Лотос
+    </a>
+    <nav class="nav" id="nav" aria-label="Основная навигация">
+      <a href="#services">Услуги</a>
+      <a href="#masters">Мастера</a>
+      <a href="#works">Работы</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#contacts">Контакты</a>
+      <a href="#booking" class="btn btn-sm only-mobile">Записаться</a>
+    </nav>
+    <a class="btn btn-sm header-cta" href="#booking">Записаться</a>
+    <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M3 6h18M3 12h18M3 18h18"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<main>
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="blob blob-1" aria-hidden="true"></div>
+  <div class="blob blob-2" aria-hidden="true"></div>
+  <div class="container hero-grid">
+    <div>
+      <span class="kicker">Студия маникюра · Шахты</span>
+      <h1>Маникюр, который <em>хочется показать</em></h1>
+      <p class="lead">Аппаратный и комбинированный маникюр, укрепление, гель-лак и авторский дизайн. Работаем стерильно и без спешки — приём только по записи.</p>
+      <div class="cta-row">
+        <a class="btn" href="#booking">Записаться онлайн
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#services">Смотреть прайс</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>7 лет</b><span>опыту студии</span></div>
+        <div class="stat"><b>4 800+</b><span>довольных гостей</span></div>
+        <div class="stat"><b>4,9 <span class="star">★</span></b><span>средняя оценка</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="palette-card">
+        <svg viewBox="0 0 420 330" role="img" aria-label="Палитра покрытий студии">
+          <circle cx="210" cy="150" r="128" fill="#EFE7F8" opacity=".55"/>
+          <!-- bottle 1 -->
+          <g>
+            <rect x="118" y="30" width="52" height="58" rx="12" fill="#3A2C2F"/>
+            <rect x="130" y="88" width="28" height="20" fill="#6E4E99"/>
+            <rect x="96" y="106" width="96" height="150" rx="20" fill="#8E6FC1"/>
+            <ellipse cx="120" cy="140" rx="9" ry="26" fill="#fff" opacity=".35"/>
+            <ellipse cx="144" cy="216" rx="30" ry="16" fill="#fff" opacity=".22"/>
+          </g>
+          <!-- bottle 2 -->
+          <g>
+            <rect x="252" y="72" width="40" height="44" rx="9" fill="#3A2C2F"/>
+            <rect x="261" y="116" width="22" height="16" fill="#9C7B54"/>
+            <rect x="236" y="132" width="72" height="112" rx="16" fill="#D9A441"/>
+            <ellipse cx="252" cy="158" rx="7" ry="20" fill="#fff" opacity=".38"/>
+          </g>
+          <!-- sparkles -->
+          <path d="M330 60c1.2 3.6 2.9 5.3 6.5 6.5-3.6 1.2-5.3 2.9-6.5 6.5-1.2-3.6-2.9-5.3-6.5-6.5 3.6-1.2 5.3-2.9 6.5-6.5z" fill="#D9A441"/>
+          <path d="M84 92c.9 2.7 2.2 4 4.9 4.9-2.7.9-4 2.2-4.9 4.9-.9-2.7-2.2-4-4.9-4.9 2.7-.9 4-2.2 4.9-4.9z" fill="#8E6FC1"/>
+          <path d="M356 210c.9 2.7 2.2 4 4.9 4.9-2.7.9-4 2.2-4.9 4.9-.9-2.7-2.2-4-4.9-4.9 2.7-.9 4-2.2 4.9-4.9z" fill="#8E6FC1"/>
+          <!-- swatches -->
+          <g>
+            <circle cx="80" cy="288" r="16" fill="#F3E3D8"><title>Молочный</title></circle>
+            <circle cx="128" cy="288" r="16" fill="#C9B2E8"><title>Лаванда</title></circle>
+            <circle cx="176" cy="288" r="16" fill="#8E6FC1"><title>Аметист</title></circle>
+            <circle cx="224" cy="288" r="16" fill="#5E3D7E"><title>Слива</title></circle>
+            <circle cx="272" cy="288" r="16" fill="#B9CDA4"><title>Фисташка</title></circle>
+            <circle cx="320" cy="288" r="16" fill="#D9A441"><title>Золото</title></circle>
+          </g>
+        </svg>
+        <span class="chip chip-rating"><span class="star">★</span> 4,9 — рейтинг гостей</span>
+        <span class="chip chip-safe"><span class="dot"></span> Автоклав · стерильно</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY ============ -->
+<section id="why">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="kicker">Почему мы</span>
+      <h2>Причины, по которым гости возвращаются</h2>
+      <p class="sub">Мы строим студию вокруг двух вещей: безупречной стерильности и бережного отношения к вашим рукам.</p>
+    </div>
+    <div class="cards">
+      <div class="card reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V6l7-3z"/><path d="M9 12l2 2 4-4.5"/></svg></div>
+        <h3>Стерильность без компромиссов</h3>
+        <p>Автоклав, крафт-пакеты и одноразовые пилки — вскрываем инструменты прямо при вас.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="M8.5 13.5L7 21l5-2.6L17 21l-1.5-7.5"/></svg></div>
+        <h3>Мастера с опытом 5+ лет</h3>
+        <p>Регулярно повышают квалификацию и работают по единым стандартам студии — от санитарных протоколов до архитектуры ногтя.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6.5 6.9 6.5 11.3a6.5 6.5 0 1 1-13 0C5.5 9.9 12 3 12 3z"/></svg></div>
+        <h3>Материалы премиум-класса</h3>
+        <p>Kodi, Grattol, CND — бережные формулы без агрессивных растворителей. Базу подбираем под тип и состояние ногтей.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13a4 4 0 0 1 0 8h-1.5"/><path d="M4 9v7a4 4 0 0 0 4 4h3a4 4 0 0 0 4-4V9"/><path d="M8 5.5C8 4.1 9.3 3 10.5 3"/><path d="M8 5.5C8 4.1 6.7 3 5.5 3"/></svg></div>
+        <h3>Уют и никакой спешки</h3>
+        <p>Приём строго по записи — без очередей. Ароматный чай, плед и час времени, когда всё внимание только вам.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section id="services">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="kicker">Услуги и цены</span>
+      <h2>Прайс студии</h2>
+      <p class="sub">Действующий прайс студии. Финальная стоимость зависит от длины ногтей и сложности дизайна.</p>
+    </div>
+    <div class="price-grid">
+      <div class="price-card card reveal">
+        <h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6.5 6.9 6.5 11.3a6.5 6.5 0 1 1-13 0C5.5 9.9 12 3 12 3z"/></svg></span>Маникюр</h3>
+        <div class="price-row"><span class="p-name">Классический маникюр</span><span class="dots"></span><span class="p-val">1 800 ₽</span></div>
+        <div class="price-row"><span class="p-name">Аппаратный маникюр</span><span class="dots"></span><span class="p-val">2 000 ₽</span></div>
+        <div class="price-row"><span class="p-name">Комбинированный маникюр</span><span class="dots"></span><span class="p-val">2 200 ₽</span></div>
+        <div class="price-row"><span class="p-name">Европейский (необрезной)</span><span class="dots"></span><span class="p-val">1 900 ₽</span></div>
+        <div class="price-row"><span class="p-name">Мужской маникюр</span><span class="dots"></span><span class="p-val">1 700 ₽</span></div>
+      </div>
+      <div class="price-card card reveal">
+        <h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.4L19.3 10l-5.4 1.9L12 17.3l-1.9-5.4L4.7 10l5.4-1.6L12 3z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2z"/></svg></span>Покрытие и дизайн</h3>
+        <div class="price-row"><span class="p-name">Гель-лак в один тон</span><span class="dots"></span><span class="p-val">1 200 ₽</span></div>
+        <div class="price-row"><span class="p-name">Французский маникюр</span><span class="dots"></span><span class="p-val">1 800 ₽</span></div>
+        <div class="price-row"><span class="p-name">Втирка / блёстки</span><span class="dots"></span><span class="p-val">от 400 ₽</span></div>
+        <div class="price-row"><span class="p-name">Авторский дизайн</span><span class="dots"></span><span class="p-val">от 500 ₽</span></div>
+        <div class="price-row"><span class="p-name">Укрепление гелем</span><span class="dots"></span><span class="p-val">800 ₽</span></div>
+      </div>
+      <div class="price-card card reveal">
+        <h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="6.5" r="2.7"/><circle cx="6.5" cy="17.5" r="2.7"/><path d="M20 4L8.8 15.4M14.9 14.4L20 20M8.8 8.6l3.1 3.1"/></svg></span>Педикюр</h3>
+        <div class="price-row"><span class="p-name">Классический педикюр</span><span class="dots"></span><span class="p-val">2 800 ₽</span></div>
+        <div class="price-row"><span class="p-name">Аппаратный педикюр</span><span class="dots"></span><span class="p-val">3 200 ₽</span></div>
+        <div class="price-row"><span class="p-name">Smart-педикюр с уходом</span><span class="dots"></span><span class="p-val">3 500 ₽</span></div>
+        <div class="price-row"><span class="p-name">Покрытие гель-лаком</span><span class="dots"></span><span class="p-val">1 200 ₽</span></div>
+      </div>
+      <div class="price-card card reveal">
+        <h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4C11 4 4.5 10.5 4.5 19.5c9 0 15.5-6.5 15.5-15.5z"/><path d="M4.5 19.5C7 14 11 10.5 16 8.5"/></svg></span>Уход и SPA</h3>
+        <div class="price-row"><span class="p-name">Парафинотерапия рук</span><span class="dots"></span><span class="p-val">1 000 ₽</span></div>
+        <div class="price-row"><span class="p-name">SPA-уход для рук</span><span class="dots"></span><span class="p-val">900 ₽</span></div>
+        <div class="price-row"><span class="p-name">Массаж рук с маслами</span><span class="dots"></span><span class="p-val">500 ₽</span></div>
+        <div class="price-row"><span class="p-name">Снятие покрытия</span><span class="dots"></span><span class="p-val">500 ₽</span></div>
+      </div>
+    </div>
+    <p class="price-note reveal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M12 11v5"/></svg>
+      При повторном покрытии снятие — бесплатно. Точную стоимость называем до начала работы и в процессе не меняем.
+    </p>
+  </div>
+</section>
+<!-- ============ MASTERS ============ -->
+<section id="masters">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="kicker">Команда</span>
+      <h2>Мастера студии</h2>
+      <p class="sub">Небольшая команда, где каждый мастер — специалист своего дела и работает с вами один на один.</p>
+    </div>
+    <div class="master-grid">
+      <div class="card master reveal">
+        <div class="m-head">
+          <div class="avatar" aria-hidden="true">А</div>
+          <div><h3>Анна</h3><span class="m-role">Топ-мастер · 8 лет</span></div>
+        </div>
+        <p>Комбинированный маникюр и сложный авторский дизайн. Идеальные блики и архитектура даже на сложных ногтях.</p>
+        <div class="tags"><span class="tag">Комби</span><span class="tag">Дизайн</span><span class="tag">Выравнивание</span></div>
+      </div>
+      <div class="card master reveal">
+        <div class="m-head">
+          <div class="avatar" aria-hidden="true">М</div>
+          <div><h3>Мария</h3><span class="m-role">Мастер · 6 лет</span></div>
+        </div>
+        <p>Аппаратные техники и smart-педикюр с уходом. Бережно работает с чувствительной кожей и проблемными стопами.</p>
+        <div class="tags"><span class="tag">Аппаратный</span><span class="tag">Педикюр</span><span class="tag">SPA</span></div>
+      </div>
+      <div class="card master reveal">
+        <div class="m-head">
+          <div class="avatar" aria-hidden="true">К</div>
+          <div><h3>Ксения</h3><span class="m-role">Мастер-универсал · 5 лет</span></div>
+        </div>
+        <p>Укрепление и наращивание, стойкий гель-лак. Любит нюдовые оттенки и деликатный минимализм в дизайне.</p>
+        <div class="tags"><span class="tag">Укрепление</span><span class="tag">Наращивание</span><span class="tag">Гель-лак</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WORKS ============ -->
+<section id="works">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="kicker">Портфолио</span>
+      <h2>Наши работы</h2>
+      <p class="sub">Фотографии работ из портфолио студии — галерею легко дополнить новыми снимками.</p>
+    </div>
+        <div class="gal">
+      <div class="tile reveal"><img src="data:image/jpeg;base64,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" alt="Маникюр — лавандовый матовый"><span class="cap">Лавандовый матовый</span></div>
+      <div class="tile reveal"><img src="data:image/jpeg;base64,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" alt="Маникюр — розовый матовый с белым дизайном"><span class="cap">Розовый матовый</span></div>
+      <div class="tile reveal"><img src="data:image/jpeg;base64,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" alt="Маникюр — нюд с абстрактным дизайном"><span class="cap">Нюд с абстракцией</span></div>
+      <div class="tile reveal"><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBwgHBgkIBwgKCgkLDRYPDQwMDRsUFRAWIB0iIiAdHx8kKDQsJCYxJx8fLT0tMTU3Ojo6Iys/RD84QzQ5OjcBCgoKDQwNGg8PGjclHyU3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3N//AABEIAJQBBAMBIgACEQEDEQH/xAAbAAACAwEBAQAAAAAAAAAAAAAEBQIDBgABB//EAD4QAAIBAwMCBAQCCQIEBwAAAAECAwAEEQUSITFBEyJRYQYUcYEykRUjM0JSobHB0SRiQ3Lh8Ac0U2ODstL/xAAZAQADAQEBAAAAAAAAAAAAAAABAgMEAAX/xAAiEQACAgICAgMBAQAAAAAAAAAAAQIRAyESMQRBEyJRYTL/2gAMAwEAAhEDEQA/ADobxVbzNjxDgZ/vRYm/04LNnI55pNqNhJLMphJQ561Tql5NaRYRPEwMZHUms/KjV8d1Q4gPhu2DlW715M23Ddqy2ka9/qvButybuMPxTu3u0uN8auGI6AGl5JodwaYQXUvuHWrTKmfOOD0pYZcZyenWp+NuUZPNIpUM4WRu18NyAfKeRQjnii5WDR7SckdDQT53AdqVlYokDsQKO3FEwDb5qDJ/WL9aLVsLQHei8SZ6126h91RaSjQAoTVbHLStpsd6Ra3qLTTLYowjh2hrl/ECnBOAoyc8+1UxxcnQmaahC2NNU+MtMtJTEkniuvB284NJ2+MbSUkNuUZ7gihb7T7KUCfSZWuJo4FeZVt2Ph4GCpIGOAOfqOaE065t0upri7dVjRAo3NkHuePuK0zw8XRhx+Rz2h5ba1ZzuAlwm49iRmtHpkqucEhge1YyabTLyZIY4IpvEU4kbyKD6ZPevdP0+4tSsebuKV8t+pUbIwOvBJzUpYr6NUfI9NGx1fSE8A3MCKVHLrj8I9aTQoByvQ9MUXp2vXUSNHLGt9ApKFoOGHrlT/mgLa7tpLiQWsm6JWO0NwwHbIPIqMoSRfFkj0Orbij0bilsDj1/KjUbI4pENL+hQbiuzmqlNTGD3qiVkpNI8OftXqFfSvOVOCeDXuF7GqqJnlOwqFhxjpRkZzS2JsUdA2atEzTDYxmj1XEdAwMARk0cJYwoywqpBg75ANUCQAnNTupwT5KVT3YjbnJ9cVwEM/HT1xXUsWYMMjiuoHBE3JyVGfal9xaLKrA8E0e7EGqyd1Y3s3x0IZ9FiYDcASO+OaXW+jGwvfHtWZRnzLu4NauUADmh2XPapNUXjJvszGr/ADlvP4sCh4mHK9CKrstS8R9kyNGw/iFahrZJBhhmhn02INkD+VCmx+aSoAMoz1qBPmobVLJjMXhdkYelBLcz2/7eMuo/eT/FDopGqGp/arRXQUrt72GZ8qfseDRhlXHBrgt/pYWqtmqBkGOtVmQHvTCWQmfHWvnWvLL+kpJJgQJDuTJByucf26V9DlXf7CkfxHLYQ6db2j28m4uS0ygYwT1Hv7VfDSZm8m3FUIba+vtH063ls7sJ834hMYUdAQMn646Y7d6Oig0G5hhafUhLqE/nmAt3VVY9EGB1zxnpS3Vb+K6RR8mibE2rIpwSfUjp26ULbNG9u0ItwXLhvF34IHpWhttGOMa3RsRpUUmLK6TwZ4iCrIAMj/vg05t76aG9jtJoS8DrxOBwGz+E+nH9ay0Ty3CBZJ9px+JByPvRDX1pHpTW1xdvNgeG0i8tnP8AapM00qN2iRtzheDzx0oe70WzvXDsmyUdJEOGH3rN6brstpJDp9xDPMgX/wAwAeR6kHFafTtStL0N8tOsm0lWwehFI7RRJMWmK5051S688OcCZR09mHb60xjk8vB+hpmdkiFWAbdwQRwaUJAlnfRwH9jOSIs/uN/D9D2pHBPodTrUiw3ATksBUDfx/wAa8U0OlxOpDKQSOCBWf1X4anZWeGXH1rlEM3/A9NQj4HUGiYysvmjb7V82urTWbaXEU6nHbcRVlpreuWbjfGrgngFxzVUjJKR9KBK43KaMtn5xSTQ9XfUYN1zavA44IJBH2xThUIYMp4NOhG/0PUkivYc5OalbLuINTkHhk1UgweV+cUvm80pHPuaYSMpHHWhtg3EmgAqEeB3Ne16WYHyg49q6uOGckYxmqQo+lFuvBoaYbY8jrUGjQgO4IPSoKKg+d1TTJI96k1bNKdIsVajNjB4qzpVE7eldVHJ2Lp4lYnI60BPbKe1M5DzmhpDUr2XSEdzp8TAnGD2NKp2kgzsklIXOQvm6f9KZfEmoHT9PeVMFzwoPrWS0TV7iO4ZpGjkD8bCxQ7ugIIHv/WrwxqWyObM4aj2MW1WeNgviYLDKqQOhqQ1yRADIBg8A9M0FDpIa9El3ehYyDsMMRbODjb2AH37Ubd26yoV8NEjDF9iDC5IAzjt0FU+KKtMnHNOdNBMWuQv1ytWTyWt/AY5SrA9u4rMXEKLKsUCbpSMgL3om2s71Fy+3cexHI+9JwotGfLTPNQ0eQMDDJ4iZztPWlkkIhkIlQqpPIxyK0tjt2lLuU275yryDKN7Z7UfNol5KgcW4niI/FEwYGu50F4Yvoy9vHatIm9zuHTznmn9jHAgbZGgDnJAHWoL8PF3AFvKh9Ap4/lTOx+FbsMPCfw1zkmVf8H+1ByQVj4+giFhxjjHerjaW0sUkbRgCUHcV4Jz71dFoN4Mlbi2bHruH9qmdK1NB5flG/wDlb/8ANLY3ELtJFgiWNZGwqhRuOTx70Nrc/jJbww83D3EfhKPUNmqm0rV5Ol3ZwKOrKrSH7ZxR2laPb2E/zUkstzd7ceLKfwj/AGjoKZOgODekjTvIOSMAZoWZgR170OZwB16VRJcjB5pGynAW6ppcV1cku8iK3URkCoRfDunoRsRyfVzmrYrlri5baDj0pnaje2CPzq0NowZdMqs9O8A8EFfSmSLsQKOanGBuCqRir2hBXIHNVSM7kyVt5RRNwoZQ3YdaGi4HFFxt5eeRTiMXmIkkr3quSIhTngetMmhzyKX3vixnyxl+v0H1rgAwgduVJA9jXlBKLyQZlt/Nns2OK6uONS4xQs4ypFF5yo+lC3BUKd3TrUWVQsdfNUol5qQG4k+tTiG1SamkXctEZTsoCZ/erbqXk0C0lSyPdF8UdWc7ULIatdqoc1MujPfEEHztxbWjTJFHIrkllDZOABgevJP2oDT9N0/Sy15KxM6kiCCYbhKMDzcAcHnkc0b8X+MtiskHQEpJgc7Dgn6cqKRXWppLErSXBkYLhAx6e1a8bpGHyIcp7dHJFd6pLcNHdpGDIf1ajgfTHSr3sr2GCGNxJcIW2vsk/d+mB/OrtGBjtxuQJK/LbTnd706jkGf80JTdlYYlxAtPhgtZY7JY5M7N290464xmmwsk9Bn6V0cq0SkgPpSORaMeKoBlsFIIAFUW4vtLkMunykLnJhf8Df4+opxkEdqi4BU1yf6FoYaLq0OqwswBguI+JoH6ofX3B9aZF89OKwNxM1jr+n3MDEGSTwJFH7ymtmZMdOlLNUHFLlplEt14VwyHABxVH6YtFbY9xGD3y4rO/Gd5P81BZWJxPcL5j/CKr0n4ZsYlDXQM8x/EznjP0oxhq2dPNuoo1YvEdcxyKw/28158zk9aXyaKFUyWLGB/4eq/cd6DjluI5mhuojG4Hrw3uDXOLXQYZ09MdtP71WrpK+x3K56EUv8AFJ4HWmFrFsiMrDOBQgrYmbJUdBdlZCKRmR9wx1ppbxFRn1pfaTHxFCDAxzTGNjitMVR5022TitMvnnP1o9IpAMdqFilYHyrRscz8bilURMj4bJxirY8gcivHkJ6DPvVZkbv0ogCWbAyvWhJGLHmuD7j1r3rXAB2C59K6vJFO7iva4AwC4U+tCzxeIKPIwKpZetSLC8QlV5oS/uUt4zuP5UfdSeGpx6Vn73L5zzSSeiuOPJ7FF3rlsJNjbl9yKthuVm5VgaqGmJJLucZFENCkS5UBRWevZv0lSPXnRFO5gPvQr3MZPBU/eqbnwycFQ/0FDGKP/wBID7YoSKRjRdPIkyFGwVPUVnbz4cti5e3doyT06imcqxD93B+tDNIufLLtP1potoWcIvbAI7W+s1K7hL6GiYrxxgTIVbuKjLfyQShHCuD0ZTxVsN2k3/DJNM2JGK6TCYroHuKIW6UfvL+dVwoH/cx9qNhtEYcoKTkU4g/6Rjj/ABSoPvUW1UsCtvBLM56bV4/PpRNxbNbjxIlyo64HIoaK9DMQDXKSC8d+zrPT55NQS91EoGi/YwIchfcnuaeifCYzSU3XOP6V6Z2IIHFCbbDGCj0LrxxP8TTSnnwYljH1PP8AenNtKRjnJrOR5GpXeeWLJ/8AUU1t5aeT6IRXZp9HuJLm1DXEQimBIeNW3YP1oq80+G9i2yjr0YdV+lZaynh0/WFuprl1S4Ah2MfLntWwVxt6iqIjJIyng3FteiKaMOuRhhwSCcZPt6+lFLq8Qg8wMcgbaEPJPOOlH6sRPatc2m17m3O+PB7jqv3HBqk6Xa6pAt9ZRrHLKobzJjnHQ+h96ZaJuDmH2ZBCMwOWAIxTFcqfasZ4kmmShJjNakfxEsh+9P7DUg0eSVlX1BplIjLExwJwDjFEW+W8xGDS+O5RiCMEVY13IR5TgU6ZJqhsHC8kgY9aEW4M7OIxx/FQTSu5IzkdxVqSYG0cCmsFBBlS3TanJPUmqRPIetVsM85rgB60QHPcEHk11DyY3da6uONUeRVUg4q7pUTgipFLFN6OOlK3gLE5rRTRKy4pfdII0JxU3ErCdCd0RBQEuHY56VfcyHcw9KChbdGp9ai5ejdjg6s4qB0oS4HWjHbil9y3WkXZd6Fd64UVnL+4OTg07vnBBzWcvhycVaCMuWTF0krFuCQR70fpuptA2JpSV/3Lkfn1pYw5rhmtFKtmPnJO0fStNljuG2wuj8A5U54NO4YfUVj/APw/sbl5ZLl43FuMhXJOGJ7Afbr7e1fQUh8tZMkVF6N+LI5R+wIY/LjoKQatpGJRc2vlJ/aKOn19q08gwKFkIOQeh4NCzQZmNNvU80QoBqq4URXDqPWvBIByTQOAL1fC1Mlf+JED9wSP6YrvmVhkj3E4chRgd6hq5P6q47KcH/lNCSy+PCfDfG4cMO1UqzO9NoZX3y1z8tDcIGLSqEVv5/yrTxX01q7+NGDaRx7vFz5lx1GO9YzTZpHu4zKu5Y0/H/u6VrbO5g+WklnkKQxAZbYWUEnAyeg+9Ovwk6dsIgv4p7ow26hredSwkThc+g96M0+ZNPjs0nl8SKbbC0pH7/4QT6ZPBpZc2ju0VxZSRxqACQFG1wDkDPYdvua6B7a9+GT8kVRYvMV6+ZTuIP3FM+iadM1lzCGBSZFZcY5GazGq6BEjePZM1u45/VHA/KtNpt0moWqkMG8o5J68cH7igrpjHI8b9Vzn3qTtdGhJSRkV1LVbFvN4V0g4wfK1MLH4usWfwbzxLR//AHlwv51Xe6XfvI0kEEUik5Ub8GgW06/cbLjTwy+jMpp4uS7RnyLE+mbSJ0cB0dWRhkMDkEUSg3Disx8K6RPpqXQkzHFJgpAH3BD3PtWkhYxjGasmY2qJsSOCCKgXBB7USSso7Z9KraEHpVEcBuuT+Kuov5Ze7Yrq4U0jCoMvFWsKielSGYMwPWqbiLfGc4zRTA1TKp2E964ZaMjqNpJE7NgYNKpY5EbdFjnqh4/KtjMqzfqXA3YJDVm7uJopXB9e9ZZwrZ6ODLemLvGyCHUqaFuMMDg80fKy587DNCyvABlnWpo1fVmfuoJnbCITS+50u7KbmiCj1ZxWiuNShRSIULt7cCvLa1uL7Ek2EjHc9PtTqTRKWOL7M9Y/Cz3TAyThVP8ACM1qdI+ENNtsPLF4zjp4vI/KmVnbKjALz704t48Y4rnlkxVhgt0e28ARQqqAo6ADgUQUwMVZEK9cUAi654zS6VuSDTO6XrSa6YqTzQLLoTapk3WV6FRQT7ipB9KOuDubntVG3NMBldzEZLEoOu3j61n1TeWeA+G+0DHatSF3R49KQ30JiuWWPhmJZfQ+opsbI5o+waykkhu/1zlWZcEdmNH3t6osruOaacLImBHFIwVmzxuAOD96UXj+Oy7FZiD5SOgNWHxJIkEiQkTZTPDNGBzuAByPr6VdRbdmSU6VM2nwtrVrdWi2ixJGba18QiMk9M5z745z0AFERT6g0k0djbbQ8y5a5iMeFwARg45rJaBqdhpWqyfLkG3e1aN2uEB3MQMrx0BIxn0NfT9EtrSS2ivLnE2m3iNJcIznMe4EkD15I49qo0knIyyySiqQq0P5/TdVitr1kkhkjIjlUbcFckAj/l/pWn1K0W42Sg428t7j0pBqQYjKFYvAYSx/MZRmUY7H2OPrWqtAz2ih+u3vUZJ2nXZtw5FODUXvoW7PUVIRD2q6WPYxqljjpVFtGKWnTPRtTqcVVKeCV5HrVTIxdVznJqtlbe2CcA4xRFLIZSfXNHbiUGKHgTavIogngAUyOJAnAzXteOwBx6V7TCmjaodavZar24NSKMrIqqUcUQwqtl4rgCm4CI2/vSzU7ES+YOOac30PiDy8VndcaaG1O3k+3FB0Ui2noUzaGWcu8nlHoaCvLWBRt3qvu1AfpC6aZlZ2UDtXrMzgliSazycUbcUZPbZKGO0gJ2jxX9W6Cj42aTG7GOwHQUuhTJFM7dcYqbkaIxSD7ZeRTOFelAW46UygHSlQZBMYqTLxUoxVmKYQWXC9az2oeVjWpuVzms3q6kbuKDKRZn5H8xqG+qLuXZNj1qCyg9CKYZDCBtwIoHWbV5YAyftE5SrLaUb8ZHNH43ijHTFmuSoyVlsMZRsBx+JT1zTbR7oQmXTLmwinF4h8BmZVIYZwQxOB96JXT4I7+O78BZNp80ZOA1B39pcXF3BJ8vvhjYAxPgjaOwPU1txZlDaPK8nxvkXFoWT/AKNudRe4v7p4gz5kS1tsY6dMnj1reaD8T+DHbW9msFpFa+G8xmbOId4Utkezd/51lbnR73UpGCxIg8Qsju3IX0PrWm074aiubhLrWPDuJUACoq7VA9/WhLLFuwR8eckrN1qc2m61cWv6Jj8SBGaRrkszDnsu7r39hR8SARqF6AYpfZ7QoVFCgdh0pnHyKg58maYY1iVIEu4shj6ClwGaesueG6Uh1CNrKfK/gfkU8JV2TzY+X2RIJsHiYz1oWFS7qFB83JzRVtKJIzkjb0qyNFU5A+lXMZCUbCAOgqO7v6V7LyeKqYUUEmZM11VHcDgZryiA3TMB2qG5SelScVBUOc8VEclxjkVBgpqw1RMAATXABruIN3xSLVbVpoGMbAHrzTieQkYHX0pbJKSSCnl6Vwy0fObyCaC7dZV6968VeMVp9XghkJaVSD6ikUyIv4CCKyZFTPQwS+tFMIxTK3HANL064phAeBUmXT2MbbqKYwtzSuA4NHwNQQZDGM1aKGiNEKaoTKZ1yDWd1heGrSTcqcVlfiSeSCJmijZ2A7UGPAyl1GHuKHYeDMAw4boa9inlJ3up5PNW3cYmt9y9RyPrVEGR4ow6sKaRHIzSOCY4w/DU1sn3JzSsMegsKDV8UQqCAUXCKURhNvF04FM7dcYxQkA8oo2KuBYxt2wRTS3YECkkT8imVtJ0p4snNWMiuTSr4i0x9R02aGCTwrgeeF/4XHTPt2PsaZxtkCpMM1QnR8gs/iO+0W88LV4d9qWw8sfVDnuK30cqSxrJAQyOoIb1FDfEOj2Ms2+a0V9/Ujg/epwoEt0jjXYiKAqjsK0Qdox5VUybkD61U0u0ZPWp7fXNDyA81RE2DXEsrSEpwPrXV4+M9fyrqID6Oa9FeV1RGONU3fEJrq6uOM/Kv+oXzNk989K9/aWviMPNuAJHf617XVwxnNcUlWO9ht6AGs+TuUHj04rq6suXs9DxujyL8VHRdq6uqLL+wyI80bCTXV1KOMIaKSurqoiMuyMnQ0n1VFVOg5rq6uHh2ZG5gjG8BeMml0P45E/dAziurqZDTDUt4pFG6NTx1rkhSGTyZArq6ml0ZsbfMNjoyHpXV1SRol0MYPwiikryuokwiI80xtj0ryuooDGMZNEdq6uqogBqgDQkkdCKXdAMV1dV8PTMef8A2DSuwJ5oOUls57V7XVYgwN5WU4GBXldXUQH/2Q==" alt="Маникюр — дизайн «паутинка» с блёстками"><span class="cap">Паутинка с блёстками</span></div>
+      <div class="tile reveal"><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBwgHBgkIBwgKCgkLDRYPDQwMDRsUFRAWIB0iIiAdHx8kKDQsJCYxJx8fLT0tMTU3Ojo6Iys/RD84QzQ5OjcBCgoKDQwNGg8PGjclHyU3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3N//AABEIAJQAlAMBIgACEQEDEQH/xAAbAAABBQEBAAAAAAAAAAAAAAADAAIEBQYBB//EADYQAAEEAQMDAgMGBgEFAAAAAAEAAgMEEQUSITFBURNhBiIyFHGBkbHRI0JSweHwMwdDgqHC/8QAGQEAAwEBAQAAAAAAAAAAAAAAAAECAwQF/8QAIBEAAgICAwEAAwAAAAAAAAAAAAECEQMxEiFBIgRRYf/aAAwDAQACEQMRAD8A05TCU4phWZQ0ppTimFMRxI9E2R7Y2Oe9zWtaMlzjgLHa/wDHUFXdHpjPXeOPUd9GfbyhKyW0tmwwU3ovLdL+N9Rj1WN92US13uDZI8YDQT1C9R3BzQ5vQjIVUCdiTSmyyMiaXSO2gdysbr/xa8iSvpRAwcPsHoPuQuwk+K7NNc1jTqc7YLVyGKRxxtc7p9/hSsgjcCCD0I7rw6zYdLI5z3FxPUuPVbT/AKea7JJIdJsuLgGF1d3jHVv9wiiU2zeJLiSCjuVzKBDar2C8QTxSOZ9QY8Ej78IiBIIF0EhDDk4FAwod5STEkAWhKYU5MPVQi2cKr9Q1FtT5WjfJ48JaldMLTHC7+J3PhUU793Ocn3ScjbFivtlFr+o2LkxjtzlkIwdg4Dv8LH3Xi9aEdFjnDoOAPx9lr9XbDOzZKxj2+COii6RQ9eYVqELWFx+Z3geSmsnVCl+N9cnomfAPw9Ey6+1bibLJE3jIyGOP+lbK9qcVcbWYe8dfAUQGGhU+x1Dx/wByTu4qqtPGMJOXhUcKfZUavqtnVHGKN7mVskFw4L+3HsqPV9lWqGB7GvcQAwHkDyn6ldlozOjezIEZETg7GM9D+AWeAknlDWZc8+eVqmkujilGUp9jQHSP2sG4uOAF6f8AA/w8zTqzNQsHdbmZhoB4jaew9zjqs/8ACvw6Z7Ae8ZA+t39PsPdbDV9craZW2Q4c8DawDp9yV2zWUOK7J+o6jV02D1bcgaD9LRy4/cFjrWq3viCaSCB/oVRxs3Y3nsCfJx06Kk1C3NdmdNZeXOd0z/L7BXtSr9joVmOA3ysE7xnn5vpz+HP/AJJvozjc3XhmvtFvSbzZIHuilacg9iPB9l6XouqRavp0dqH5SeJGf0OHULBalQlvzenWG+Zzstb0yT1/f81svhrRxouneg54klkO+VwPG7HQf7yldlODiy6BXQUIFOBQAcHhJAMmOEkAXpUC5ba3c2M/N58Jmq3fQHpRn5yOT4VKZVk2dWPFfbOzu3A/qqi5KGjhyLft7QQ09lVV4J9Sstgi78ud2aPJUHTdAq9ezqtsQVWknuezR5K1cFaHTKjoKpy4/wDLN3d7D2UqvBDQqCvVbtZj53EcvPkqFcm4xxgJkL7dsiTTclQbMvunTSZJVdYkd3OFOjUh32smyyZge3sD2RtA0YWrBbXjbDE3mSb+kIun6fNqUxazDYmcySuHytH7+y0Q9OtWFSo3ZXbyT3kPkqot+mUqbqOztiRrIBWqfw67OuOr/crI67llwOcflLQGnt7haKZ4A4VXqAjsRGKUZbn8lUZUzPJh5RpGaZI2SwxpJ2jk48K8bZdtw3LpHcnnOFXxafFBK5wn3A+RyFa6ZUfam9KsPd8h/lCqUuTM8OPhH6LH4aqudcdYfyIx9R8nt/dafPHKDVrx1IGRR/S0ck9z5SfLzwrjGjGcuUgrngdE31EHdkpwKuiAmV1MyklQEWzK+SRznfUTkqHZn9MKVYwBnsqSb1LNgQs+o/kB7rjbPW0NbHNfn9OBu53c9gPJWj02lFpsJa0kudy9x7oNOOOlX2Q4LjyXdyk+YuJ3KkS1ZIsTqssS5yuyyjuVV27OM4KGOjs8rRnnCVHTpdTkz9Fdp+aU/oPdAoVH3pS55LYG8ucO/sPdXNajfngE0LfTjGRFFuw0gc7QP/o9T7cor1kTn4mTw2GGu2Gu3ZXb0Hdx8lVtmUhx8IouNsQtcwEZHIUKd/XKYRSXQCefAKr5Zcok8g55UeCKa5O2Gu3L3f7kqS26O1q0l2w2GFuXO/IDyVt6FOKhWbDEOR9Tj1cfKj6Xp0WmwbWYdI4fPJ3P+ESW2Gu2s+Z/gLaMa2cWSTyOlokSvw1Z3UPiWpUseixj5nNdh7mdG/uUb4gkmr6b9omkIDnbWNacZK8/lkGTzlao58i4uj0+lbr3a7Z60gex3THb2PupAK8++DrtiPWGwRBz4pgfVaOg8OW/DsjgYCYIKCkmZSTAgXpS4hkfJJwPddr1hVbh/wDyu+s+PZGownmxJ1/kB/VCuHcTyuOj1bsZJY2OxjAUeexnkFCkl2tO/wDBQZZyeM4S0MPPYw3OVGpV5NRs4GRG0/M4fouU6kmoy4BLIG/W/wDsFpq7I6rGxQt2sb0T2AavBDWhDQwYHRuOEPUNZnr1JKmmwujfK757L8bmg9mHkj7+PwQZpjk8lRpJMgZz+HVFszcURIgKsLsk/KMu9uev5kKHZuNc3LXZCmyWhegfV9AVarXgl2/fLOR2PT9ueFTu0x5tshhka31Dy1zslo/uj+CT9ZyrFNesCKuMk9SegHkrX0KVfS4NrSNxH8SQj6v8JtOtX0yt6cfQDL3u6uQJZzMdxHyDo0q0lFX6YtyyulobqOplkT3ty1jBnPQlQ/hm5Heszw2phFakA+ylzsM3Z+k+M9j5QrwbNE+Nx4cPyWQvSTVnljxtI6OHQq4PlsnKpY2uOjQfH+rQz3YqdSQvr1mBgd03u/md+JysrXikuTCOEcnr4ARK9WxflLyMD+Zx6LVaBprGYIb8jOS7HJKq/DLhf0y40bTa+m1GshYN7wDI89XH/eysg5BynNK0ID5SQwV1Agsj8DHRV9iQZKLYkIVdLJ1K4bPVQKxhw54QaWnS6lLxlsDT87x39h7qTSpyajLwS2AcPf8A2Cv8R1oWxwtDWtGAAmMibIq8TYoWhrGD6VHknweFyzIdxPZQ5H8E5QA+xP8Aooj7Jx1UexOSUDc55a1oLnO4DR1KGII0zz2mRVHH1JDge3uVq4tNrUoBJG0GTGHyOPJ91W6ZXZQG6Qh9l45xzj2HhWYa6Uh85w0dGA8LVJQVvZzyTyOlojSB0py8ER9go0r8DAU2w8YwFV2HYzyobs2jFRVIj2HcFVcjuccH7xlSrEmcqHHG+eXYwZceyEKb6JFGGS3KGA4a3kuxwAtJCxsMYjjG0AYUalWZVhDW8uP1O8lSMreKo4ck+TCApwKECnAqzMMDwkmApIsCJPJJLwxrnZ8JQaXNO8faP4UR6jPJVlUI28AfkpBOAuOj1RRsjhhEcQDGAcNHZRrUgSll2de6hTyE9SkxjJSMcqssuPIBUixNjPKrJXvmeWRjk9/CABuy94jjBfIejQrbS6RZl7MOkPBk7D2ai6bpZjj3SDGRz5d/hWBe1rPlGMdPZUuiasfDFHCCTy7yeqUs4PQqLJNgFRH2OqH2OqD2JgAeVVWp+vKfYmyFCEb7EwYxFEuSQ2NklqQMjByfPYK7qVmVmccvPVy5Wrsrx7W9e58lFW8YUcWTK5hNyWUwFPBHhWYj8pzU1uzyitDPKAFgrqIC0JJWA+mQW7iU+xZa3gFUte/uiwwpxlc7krk9PUQaefJyoM8/HVKw/a0kuAVd6Vi/L6cAIaer06GddO6aURxfMTxwtHpWlshY2SZvzDkD90tH0eGjHuIzJ/UVYTyYaeUaADalwCMqqll3naOqPNIXHqoczg3nuhdjsZYkDGYB57qvfLlxXbExLuqixsknk2xjnufCZMpJBgXTPEbBucTw3ytBSoNhplgwZT8zne/j7lzS6EcLct5c4cvKt4mNYPPlaxVHJkly6KPKWUW8z0rLgBxnIUfK1s59BAnZTA7hdCBD2lECFlPaUAEykuBcQBltMsOhmMEpO5pIIK0sUe5qF8W/DR06RmoRPaWPdwWH6wplEZiafZc0otPs9CEuQIacJHDeMhWNWtHA0BrQAF3cGhBmsOaOOAkaEmWUAYyoU82QQoz7TiTu/VR5Z8qQ5DpJAAVBsTA91yeb3UJzt568KiWzrWOsOO36B1cp9ZrYgG44747qPE/o0lrG+cLu+Rz/AJWNaztnJJVppGX1IvINQijYcjGEN2sOPEUY/Eqr2vfyeU8Mwjl+i1iXoexalmO54bnoq+xqsMLiwTNEgChavqYgBji+vufCz1aGS5ZDG/M95znwrjb7OfI4rpGt0CSWWKZ8j9wL8g9irYFRqldlWvHCwcNH/tHBWhzhQugpgPCcEAEBSTQUkASfjSFrK7thcADw3PCqtHsSPiDXEYGEklll2dmEu+jMquuSOLi3PCSSxOnwjHkoM5IPCSSZmVd2RwacHsu0XEwc8pJJMROsMb9s2hoDWsbgD3GSiNaNySSZpDQdvDVC1CZ8cEhZwQOEklSCejHTEve8uJJ6rU/D9SGGo2djf4j28uKSS3R5j2W4XUkkxD2p46JJIA7lcSSQB//Z" alt="Маникюр — изумрудный френч"><span class="cap">Изумрудный френч</span></div>
+      <div class="tile reveal"><img src="data:image/jpeg;base64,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" alt="Маникюр — голубой с фактурным покрытием"><span class="cap">Голубая текстура</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REVIEWS ============ -->
+<section id="reviews">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="kicker">Отзывы</span>
+      <h2>Что говорят гости</h2>
+      <p class="sub">Что говорят гости студии после визита.</p>
+    </div>
+    <div class="rev-grid">
+      <div class="card rev reveal">
+        <div class="stars" aria-label="Оценка 5 из 5">★★★★★</div>
+        <p>«Хожу в «Лотос» третий год. Стерильность всегда на высоте, а покрытие спокойно носится 4 недели без единого скола.»</p>
+        <div class="who"><b>Ольга</b><span>постоянный гость</span></div>
+      </div>
+      <div class="card rev reveal">
+        <div class="stars" aria-label="Оценка 5 из 5">★★★★★</div>
+        <p>«Наконец нашла мастера, который бережно работает с кутикулой. Комби у Анны — идеальные блики и форма.»</p>
+        <div class="who"><b>Ирина</b><span>гость студии</span></div>
+      </div>
+      <div class="card rev reveal">
+        <div class="stars" aria-label="Оценка 5 из 5">★★★★★</div>
+        <p>«Записываюсь онлайн за минуту, накануне приходит напоминание. Никаких очередей — всё начинается вовремя.»</p>
+        <div class="who"><b>Светлана</b><span>гость студии</span></div>
+      </div>
+      <div class="card rev reveal">
+        <div class="stars" aria-label="Оценка 5 из 5">★★★★★</div>
+        <p>«Сделала smart-педикюр у Марии — это любовь. Уютно, спокойно и очень аккуратно. Теперь только сюда.»</p>
+        <div class="who"><b>Дарья</b><span>постоянный гость</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BOOKING ============ -->
+<section id="booking">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="kicker">Онлайн-запись</span>
+      <h2>Запишитесь на удобное время</h2>
+      <p class="sub">Оставьте заявку — перезвоним в течение часа, подтвердим запись и подскажем, что подойдёт именно вам.</p>
+    </div>
+    <div class="book-wrap">
+      <div class="book-card reveal">
+        <form id="bookForm" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="f-name">Ваше имя *</label>
+              <input id="f-name" name="name" type="text" placeholder="Как к вам обращаться" required minlength="2">
+            </div>
+            <div class="field">
+              <label for="f-phone">Телефон *</label>
+              <input id="f-phone" name="phone" type="tel" placeholder="+7 (___) ___-__-__" required pattern="[0-9+()\-\s]{10,}">
+            </div>
+            <div class="field">
+              <label for="f-service">Услуга</label>
+              <select id="f-service" name="service">
+                <option>Комбинированный маникюр</option>
+                <option>Классический маникюр</option>
+                <option>Маникюр + гель-лак</option>
+                <option>Французский маникюр</option>
+                <option>Педикюр</option>
+                <option>Smart-педикюр с уходом</option>
+                <option>Укрепление / наращивание</option>
+                <option>Ещё не определилась</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-master">Мастер</label>
+              <select id="f-master" name="master">
+                <option>Любой мастер</option>
+                <option>Анна</option>
+                <option>Мария</option>
+                <option>Ксения</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-date">Дата</label>
+              <input id="f-date" name="date" type="date">
+            </div>
+            <div class="field">
+              <label for="f-msg">Комментарий</label>
+              <input id="f-msg" name="msg" type="text" placeholder="Пожелания по дизайну">
+            </div>
+            <div class="span2">
+              <button class="btn" type="submit" style="width:100%">Отправить заявку</button>
+            </div>
+          </div>
+          <p class="form-error" id="formError" hidden></p>
+          <p class="form-consent">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</p>
+        </form>
+        <div class="form-success" id="formSuccess" hidden>
+          <div class="ok-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg></div>
+          <h3>Спасибо, <span id="okName">!</span></h3>
+          <p id="okText">Заявка получена. Перезвоним в течение часа, чтобы подтвердить запись.</p>
+        </div>
+      </div>
+      <div class="side-card reveal">
+        <h3>Или свяжитесь напрямую</h3>
+        <a class="side-phone" href="tel:+79914245299">+7 (991) 424-52-99</a>
+        <div class="msg-row">
+          <a class="msg-btn" href="https://wa.me/79914245299" aria-label="Написать в WhatsApp">
+            <svg viewBox="0 0 24 24" fill="#3E9C5E" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5s.7 1.8.8 1.9c0 .1.1.3 0 .4-.4.9-.9.9-.7 1.2.7 1.2 1.6 2 2.8 2.6.3.2.5.1.7-.1s.8-1 .9-1.3.3-.3.5-.2 2 .9 2.3 1.1.5.3.6.5c0 .2 0 .8-.2 1.3z"/></svg>
+            WhatsApp
+          </a>
+          </div>
+        <div class="side-rows">
+          <div class="row"><span>Пн–Пт</span><span>10:00 – 21:00</span></div>
+          <div class="row"><span>Суббота</span><span>10:00 – 21:00</span></div>
+          <div class="row"><span>Воскресенье</span><span>11:00 – 19:00</span></div>
+        </div>
+        <p class="side-note">Приём по предварительной записи — выбирайте удобное время онлайн или пишите в WhatsApp.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACTS ============ -->
+<section id="contacts">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="kicker">Контакты</span>
+      <h2>Как нас найти</h2>
+      <p class="sub">Мы в Шахтах, на улице Беломорской, 17. Нажмите на адрес — Яндекс.Карты построят маршрут.</p>
+    </div>
+    <div class="cont-grid">
+      <div class="card cont-card reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.4-6.5-10.2a6.5 6.5 0 1 1 13 0C18.5 15.6 12 21 12 21z"/><circle cx="12" cy="10.6" r="2.3"/></svg></div>
+        <h3>Адрес</h3>
+        <p class="big">ул. Беломорская, 17</p>
+        <p>г. Шахты, Ростовская область · <a href="https://yandex.ru/maps/?text=Шахты,%20улица%20Беломорская,%2017" target="_blank" rel="noopener" style="color:var(--rose-deep);font-weight:600">открыть маршрут в Яндекс.Картах</a></p>
+      </div>
+      <div class="card cont-card reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg></div>
+        <h3>Часы работы</h3>
+        <div style="margin-top:12px">
+          <div class="hours-row"><span>Пн – Сб</span><span>10:00 – 21:00</span></div>
+          <div class="hours-row"><span>Воскресенье</span><span>11:00 – 19:00</span></div>
+        </div>
+      </div>
+      <div class="card cont-card reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l1.7 4.2-2 1.6a13 13 0 0 0 5.5 5.5l1.6-2L20 15v4a1.5 1.5 0 0 1-1.7 1.5A16 16 0 0 1 3.5 5.7 1.5 1.5 0 0 1 5 4z"/></svg></div>
+        <h3>Связь</h3>
+        <p class="big"><a href="tel:+79914245299">+7 (991) 424-52-99</a></p>
+        <p>Отвечаем в WhatsApp и по телефону — ежедневно</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="f-grid">
+      <div>
+        <div class="f-logo">Лотос</div>
+        <p class="f-about">Студия маникюра и педикюра: стерильно, бережно и без спешки. Приём — по записи, чтобы каждый гость получил час спокойствия и безупречный результат.</p>
+      </div>
+      <div class="f-col">
+        <div class="f-title">Разделы</div>
+        <a href="#services">Услуги и цены</a>
+        <a href="#masters">Мастера</a>
+        <a href="#works">Наши работы</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#booking">Записаться</a>
+      </div>
+      <div class="f-col">
+        <div class="f-title">Контакты</div>
+        <a href="tel:+79914245299">+7 (991) 424-52-99</a>
+        <a href="https://wa.me/79914245299">WhatsApp</a>
+        <a href="#contacts">ул. Беломорская, 17, Шахты</a>
+      </div>
+    </div>
+    <div class="f-bottom">
+      <span>© <span id="year">2026</span> «Лотос». Все права защищены.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(s){ return document.querySelector(s); };
+
+  /* год в футере */
+  var yearEl = $("#year");
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  /* плашка согласования */
+  var banner = $("#draftBanner"), bannerClose = $("#bannerClose");
+  if (banner && bannerClose) bannerClose.addEventListener("click", function(){ banner.remove(); });
+
+  /* мобильное меню */
+  var burger = $("#burger"), nav = $("#nav");
+  if (burger && nav){
+    burger.addEventListener("click", function(){
+      var open = nav.classList.toggle("open");
+      burger.setAttribute("aria-expanded", open ? "true" : "false");
+      burger.setAttribute("aria-label", open ? "Закрыть меню" : "Открыть меню");
+    });
+    nav.addEventListener("click", function(e){
+      if (e.target.closest("a")){
+        nav.classList.remove("open");
+        burger.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+
+  /* плавное появление блоков */
+  if ("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll(".reveal").forEach(function(el){ el.classList.add("in"); });
+  }
+
+  /* минимальная дата в форме — сегодня */
+  var dateInput = $("#f-date");
+  if (dateInput){
+    var d = new Date();
+    dateInput.min = d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+  }
+
+  /* ====== TELEGRAM-БОТ: заявки с формы падают вам в чат ======
+     Как подключить (5 минут):
+       1) В Telegram найдите @BotFather → команда /newbot → задайте имя и username.
+          Бот пришлёт токен вида 1234567890:AA... — он нужен ниже.
+       2) Напишите своему боту любое сообщение (или нажмите Start) — иначе он не
+          сможет вам писать.
+       3) Откройте в браузере https://api.telegram.org/bot<ТОКЕН>/getUpdates
+          (подставьте свой токен) и найдите "chat":{"id":ЦЕЛОЕ_ЧИСЛО — это chatId.
+          Если подключаете бота в общий чат студии — chatId будет отрицательным.
+       4) Вставьте значения в кавычки ниже и сохраните файл.
+     Пока значения пустые, форма работает в демо-режиме: заявка не отправляется.
+     Важно: токен хранится прямо в этой странице — не публикуйте исходник в
+     открытый доступ. Если токен утёк, отзовите его у @BotFather (/revoke) и
+     вставьте новый. */
+  var TELEGRAM = { token: "", chatId: "" };
+
+  /* форма записи */
+  var form = $("#bookForm"), success = $("#formSuccess"), errBox = $("#formError");
+  if (form && success){
+    var tgReady = !!(TELEGRAM.token && TELEGRAM.chatId);
+
+    function tgSend(text){
+      return fetch("https://api.telegram.org/bot" + TELEGRAM.token + "/sendMessage", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ chat_id: TELEGRAM.chatId, text: text })
+      }).then(function(r){
+        return r.json().then(function(j){
+          if (!r.ok || !j.ok) throw new Error((j && j.description) || ("HTTP " + r.status));
+        });
+      });
+    }
+
+    function showSuccess(){
+      form.hidden = true;
+      success.hidden = false;
+      success.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    form.addEventListener("submit", function(e){
+      e.preventDefault();
+      if (!form.checkValidity()){ form.reportValidity(); return; }
+      var name    = $("#f-name").value.trim();
+      var phone   = $("#f-phone").value.trim();
+      var service = $("#f-service").value;
+      var master  = $("#f-master").value;
+      var date    = $("#f-date").value;
+      var msg     = $("#f-msg").value.trim();
+      $("#okName").textContent = name ? name : "гость!";
+      var when = date ? date.split("-").reverse().join(".") : "—";
+      var lines = [
+        "🌸 Лотос — новая заявка с сайта",
+        "Имя: " + (name || "—"),
+        "Телефон: " + (phone || "—"),
+        "Услуга: " + service,
+        "Мастер: " + master,
+        "Дата: " + when
+      ];
+      if (msg) lines.push("Комментарий: " + msg);
+
+      if (tgReady){
+        var btn = form.querySelector("button[type=submit]");
+        btn.disabled = true;
+        if (errBox) errBox.hidden = true;
+        tgSend(lines.join("\n")).then(function(){
+          $("#okText").textContent = "Заявка отправлена! Перезвоним вам в течение часа, чтобы подтвердить запись.";
+          showSuccess();
+        }).catch(function(err){
+          btn.disabled = false;
+          if (errBox){
+            errBox.textContent = "Не удалось отправить заявку (" + err.message + "). Позвоните или напишите нам в WhatsApp — +7 (991) 424-52-99.";
+            errBox.hidden = false;
+          }
+        });
+      } else {
+        $("#okText").textContent = "Демо-режим: бот ещё не подключён, заявка никуда не отправлена. Инструкция по подключению — в комментарии внутри кода страницы.";
+        showSuccess();
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>
